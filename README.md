@@ -26,6 +26,7 @@ This repository is intentionally middleware-independent: it exposes the robotics
 - Interpolated-lookahead **pure pursuit**
 - Differential-drive **forward/inverse kinematics**
 - **SE(2) odometry**
+- Covariance-aware **2D localization EKF** with timestamped heading fusion and outlier gating
 - Deterministic closed-loop simulation and controller benchmarks
 - **CMake**, CTest, Ninja presets, warnings-as-errors
 - Installable CMake package exposing `robotics::control`
@@ -60,6 +61,8 @@ Current Pose ──────────────────────�
 ```
 
 The original occupancy grid remains the collision oracle during regression tests. Planning can use an inflated grid to encode controller clearance without redefining what counts as an obstacle.
+
+The localization layer independently fuses timestamped differential-drive wheel increments with heading observations. It exposes a 3-state pose covariance, rejects stale/non-finite samples, and gates heading outliers without introducing a ROS 2 dependency. See [Localization model and replay](docs/LOCALIZATION.md).
 
 ## Deterministic evidence
 
@@ -111,10 +114,10 @@ Run the comparative controller benchmark:
 include/robotics_control/   public C++ contracts
 src/                        planning/control implementations
 app/                        demo + deterministic benchmark
-tests/                      v0.1 + v0.2 regression contracts
+tests/                      v0.1 + v0.2 + v0.3 regression contracts
 examples/consumer/          installed-package smoke consumer
 scripts/                    visualization tooling
-docs/                       architecture, benchmarks, verification
+docs/                       architecture, localization, benchmarks, verification
 .github/workflows/          multi-compiler CI + CodeQL + release
 ```
 
@@ -129,7 +132,7 @@ docs/                       architecture, benchmarks, verification
 - Public names encode SI units where ambiguity is likely.
 - Benchmark results are documented as fixture-level evidence, not generalized claims.
 
-See [Architecture](docs/ARCHITECTURE.md), [Engineering contract](docs/ENGINEERING.md), [Benchmark evidence](docs/BENCHMARKS.md), [Verification record](docs/VERIFICATION.md), and [Changelog](CHANGELOG.md).
+See [Architecture](docs/ARCHITECTURE.md), [Localization](docs/LOCALIZATION.md), [Engineering contract](docs/ENGINEERING.md), [Benchmark evidence](docs/BENCHMARKS.md), [Verification record](docs/VERIFICATION.md), and [Changelog](CHANGELOG.md).
 
 ## Consume as a package
 
@@ -146,7 +149,7 @@ A standalone smoke consumer lives in [`examples/consumer`](examples/consumer) an
 
 - **v0.1 — complete:** A*, PID, differential-drive kinematics, odometry, deterministic simulation, CI.
 - **v0.2 — complete on main:** obstacle inflation, collision-safe smoothing, interpolated pure pursuit, benchmark regression.
-- **v0.3 — next:** covariance-aware localization/filter module and deterministic sensor replay.
+- **v0.3 — implemented on feature branch:** covariance-aware localization/filter module and deterministic sensor replay; hosted CI and review pending.
 - **v1.0:** freeze the core API after integration into `ros2-autonomous-mobile-robot`.
 
 ## Safety

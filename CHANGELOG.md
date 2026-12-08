@@ -6,6 +6,14 @@ The project follows Semantic Versioning once the public API reaches `v1.0.0`.
 Before `v1.0.0`, minor releases may contain API changes when they are documented
 here and reflected in the package version.
 
+## [Unreleased]
+
+### Added
+
+- Covariance-aware 2D differential-drive localization filter with explicit timestamped wheel and heading-observation contracts.
+- Stable exact-arc pose prediction, wheel-noise covariance propagation, wrapped heading innovations, and normalized-innovation outlier rejection.
+- Deterministic 400-sample sensor replay fixture, generator, and regression tests for dropouts, outliers, reset, invalid data, covariance integrity, and raw-versus-filtered error.
+
 ## [0.2.0] - 2026-09-09
 
 ### Added

@@ -60,3 +60,25 @@ The squash merge commit
 The release workflow is tag-driven. Package version `0.2.0` on `main` does not by
 itself imply that a GitHub Release or tag exists; release packaging is claimed only
 after a tag is published and that workflow completes.
+
+## v0.3 localization — local module verification (2026-12-08)
+
+The localization implementation and its dedicated test executable were validated as an isolated C++20 module before repository integration. The full repository CI remains the authoritative integration gate for the PR branch.
+
+| Local gate | Result |
+| --- | --- |
+| GCC 14.2 / Debug / warnings-as-errors | PASS |
+| Clang 17 / Release / warnings-as-errors | PASS |
+| GCC 14.2 / ASan + UBSan | PASS |
+| Localization CTest | 8 / 8 passed |
+| Deterministic replay | 400 / 400 samples processed |
+| Covariance checks | finite, symmetric, and positive-semidefinite checks passed at every replay step |
+
+Replay fixture results:
+
+| Metric | Raw wheel odometry | Fused localization |
+| --- | ---: | ---: |
+| Position RMSE | 0.318410 m | 0.0315977 m |
+| Heading RMSE | 0.144161 rad | 0.0230899 rad |
+
+The fixture contains 66 accepted heading observations, 3 rejected injected outliers, and 331 samples without a heading observation. These are deterministic synthetic-fixture results only; they do not imply physical-hardware performance. GitHub-hosted multi-compiler, sanitizer, package-consumer, and CodeQL results are pending for the feature branch.

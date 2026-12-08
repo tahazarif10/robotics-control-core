@@ -13,6 +13,7 @@ add_library(robotics_control_core
     src/a_star.cpp
     src/differential_drive.cpp
     src/map_inflation.cpp
+    src/localization.cpp
     src/odometry.cpp
     src/path_follower.cpp
     src/path_smoother.cpp
@@ -70,8 +71,17 @@ if(RCC_BUILD_TESTS)
     target_link_libraries(robotics_control_v02_tests PRIVATE robotics::control)
     rcc_enable_project_warnings(robotics_control_v02_tests)
 
+    add_executable(robotics_control_localization_tests tests/test_localization.cpp)
+    target_link_libraries(robotics_control_localization_tests PRIVATE robotics::control)
+    rcc_enable_project_warnings(robotics_control_localization_tests)
+
     add_test(NAME robotics_control_tests COMMAND robotics_control_tests)
     add_test(NAME robotics_control_v02_tests COMMAND robotics_control_v02_tests)
+    add_test(
+        NAME robotics_control_localization_tests
+        COMMAND robotics_control_localization_tests
+                "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/localization_replay.csv"
+    )
     add_test(NAME robotics_control_benchmark COMMAND robotics_control_benchmark)
 endif()
 
