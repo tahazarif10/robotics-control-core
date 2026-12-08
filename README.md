@@ -149,7 +149,7 @@ A standalone smoke consumer lives in [`examples/consumer`](examples/consumer) an
 
 - **v0.1 — complete:** A*, PID, differential-drive kinematics, odometry, deterministic simulation, CI.
 - **v0.2 — complete on main:** obstacle inflation, collision-safe smoothing, interpolated pure pursuit, benchmark regression.
-- **v0.3 — implemented on feature branch:** covariance-aware localization/filter module and deterministic sensor replay; hosted CI and review pending.
+- **v0.3 — implemented on feature branch:** covariance-aware localization/filter module and deterministic sensor replay; GCC, Clang, MSVC, ASan/UBSan, and CodeQL checks passing; maintainer review pending.
 - **v1.0:** freeze the core API after integration into `ros2-autonomous-mobile-robot`.
 
 ## Safety

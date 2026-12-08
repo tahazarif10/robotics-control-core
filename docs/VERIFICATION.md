@@ -81,4 +81,19 @@ Replay fixture results:
 | Position RMSE | 0.318410 m | 0.0315977 m |
 | Heading RMSE | 0.144161 rad | 0.0230899 rad |
 
-The fixture contains 66 accepted heading observations, 3 rejected injected outliers, and 331 samples without a heading observation. These are deterministic synthetic-fixture results only; they do not imply physical-hardware performance. GitHub-hosted multi-compiler, sanitizer, package-consumer, and CodeQL results are pending for the feature branch.
+The fixture contains 66 accepted heading observations, 3 rejected injected outliers, and 331 samples without a heading observation. These are deterministic synthetic-fixture results only; they do not imply physical-hardware performance. GitHub-hosted validation is now complete and passing; see the run records below.
+
+### Hosted PR validation — PR #13
+
+| Gate | Result |
+| --- | --- |
+| Linux / GCC | PASS |
+| Linux / Clang | PASS |
+| Linux / AddressSanitizer + UndefinedBehaviorSanitizer | PASS |
+| Windows / MSVC | PASS |
+| CodeQL C++ security analysis | PASS |
+
+- [CI run #48102871431](https://github.com/tahazarif10/robotics-control-core/actions/runs/48102871431)
+- [CodeQL run #48102871083](https://github.com/tahazarif10/robotics-control-core/actions/runs/48102871083)
+
+The hosted checks validate the repository integration and supported compiler/sanitizer matrix. Physical robot hardware validation remains out of scope.
